@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RG Fitness App</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#3f0071" />
+  <link rel="icon" href="logo-192.png" />
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").then(() => {
+        console.log("Service Worker Registered ✅");
+      });
+    }
+  </script>
+</head>
+<body>
+  <div id="splash">
+    <img src="logo-512.png" alt="RG Fitness Logo" class="splash-logo" />
+    <h1>RG Fitness App</h1>
+  </div>
+
+  <header>
+    <div class="logo-bar">
+      <img src="logo.svg" alt="RG Fitness Logo" class="logo-img" />
+      <div>
+        <h2>RG Fitness App</h2>
+        <p>by RGaming</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="calculator">
+      <h2>Select Calculator</h2>
+      <select id="calcSelect" onchange="switchCalc()">
+        <option value="bmi">BMI Calculator</option>
+        <option value="bmr">BMR Calculator</option>
+        <option value="bodyfat">Body Fat %</option>
+        <option value="ideal">Ideal Weight</option>
+        <option value="whr">Waist-Hip Ratio</option>
+      </select>
+
+      <!-- BMI -->
+      <div class="calc" id="bmi">
+        <label>Height (cm)</label>
+        <input id="bmiHeight" type="number" placeholder="e.g. 170" />
+        <label>Weight (kg)</label>
+        <input id="bmiWeight" type="number" placeholder="e.g. 68" />
+        <button onclick="calcBMI()">Calculate BMI</button>
+        <div class="result" id="bmiResult"></div>
+      </div>
+
+      <!-- BMR -->
+      <div class="calc" id="bmr" style="display: none">
+        <label>Sex</label>
+        <select id="bmrSex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+        <label>Age (years)</label>
+        <input id="bmrAge" type="number" />
+        <label>Height (cm)</label>
+        <input id="bmrHeight" type="number" />
+        <label>Weight (kg)</label>
+        <input id="bmrWeight" type="number" />
+        <button onclick="calcBMR()">Calculate BMR</button>
+        <div class="result" id="bmrResult"></div>
+      </div>
+
+      <!-- Body Fat -->
+      <div class="calc" id="bodyfat" style="display: none">
+        <label>Sex</label>
+        <select id="bfSex" onchange="toggleHipField()">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+        <label>Height (cm)</label>
+        <input id="bfHeight" type="number" />
+        <label>Neck (cm)</label>
+        <input id="bfNeck" type="number" />
+        <label>Waist (cm)</label>
+        <input id="bfWaist" type="number" />
+        <label id="bfHipLabel" style="display: none">Hip (cm)</label>
+        <input id="bfHip" type="number" style="display: none" />
+        <button onclick="calcBodyFat()">Calculate Body Fat</button>
+        <div class="result" id="bfResult"></div>
+      </div>
+
+      <!-- Ideal Weight -->
+      <div class="calc" id="ideal" style="display: none">
+        <label>Sex</label>
+        <select id="idealSex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+        <label>Height (cm)</label>
+        <input id="idealHeight" type="number" />
+        <button onclick="calcIdeal()">Calculate Ideal Weight</button>
+        <div class="result" id="idealResult"></div>
+      </div>
+
+      <!-- Waist to Hip -->
+      <div class="calc" id="whr" style="display: none">
+        <label>Waist (cm)</label>
+        <input id="whrWaist" type="number" />
+        <label>Hip (cm)</label>
+        <input id="whrHip" type="number" />
+        <button onclick="calcWHR()">Calculate WHR</button>
+        <div class="result" id="whrResult"></div>
+      </div>
+
+      <!-- Share App Button -->
+      <button class="share-btn" onclick="shareApp()">Share App 💬</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 RGaming | <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+/* ===== RG Fitness App Styles ===== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+:root {
+  --gradient: linear-gradient(135deg, #1a1a2e, #3f0071);
+  --accent: #06b6d4;
+  --text-light: #ffffff;
+  --text-muted: #b0b0b0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--gradient);
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Splash Screen */
+#splash {
+  position: fixed;
+  inset: 0;
+  background: var(--gradient);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: fadeOut 2.5s ease 1 forwards;
+  z-index: 1000;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+.splash-logo {
+  width: 150px;
+  height: 150px;
+  animation: pop 1.5s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+#splash h1 {
+  margin-top: 1rem;
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 1rem;
+}
+
+.logo-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-img {
+  width: 60px;
+  height: 60px;
+}
+
+.logo-bar h2 {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Calculator Section */
+main {
+  flex: 1;
+  padding: 1rem;
+}
+
+section.calculator {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+section h2 {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+}
+
+label {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  border-radius: 0.5rem;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+}
+
+input,
+select {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+}
+
+button {
+  background: var(--accent);
+  color: #000;
+  font-weight: 600;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover {
+  background: #22d3ee;
+}
+
+/* Result Display */
+.result {
+  text-align: center;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+/* Share Button */
+.share-btn {
+  background: #9333ea;
+  color: white;
+}
+
+.share-btn:hover {
+  background: #a855f7;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
