@@ -1,0 +1,21 @@
+{
+  "name": "RG Fitness App",
+  "short_name": "RG Fitness",
+  "description": "Accurate BMI, BMR, Body Fat, Ideal Weight, and WHR calculators — all in one app by RGaming.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#3f0071",
+  "icons": [
+    {
+      "src": "logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
